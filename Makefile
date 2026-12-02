@@ -10,8 +10,13 @@ lr2: $(SOURCES) $(HEADERS)
 
 test: lr2
 	python3 tests/run_tests.py
+	$(MAKE) test-hash
+
+test-hash:
+	$(CXX) $(CXXFLAGS) tests/hash_pairs_test.cpp tasks/task6_hash.cpp common.cpp -o tests/hash_pairs_test
+	./tests/hash_pairs_test
 
 clean:
-	rm -f lr2
+	rm -f lr2 tests/hash_pairs_test
 
-.PHONY: all test clean
+.PHONY: all test test-hash clean

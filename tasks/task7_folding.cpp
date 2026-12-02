@@ -3,7 +3,7 @@
 #include "task6_hash.h"
 #include <algorithm>
 #include <iostream>
-#include <limits>
+#include <string>
 #include <vector>
 
 using namespace std;
@@ -27,16 +27,21 @@ void runHashFolding() {
     cout << " = " << fold(key) << '\n';
     cout << "Индекс корзины: " << fold(key) % 1009 << '\n';
 
+    // В хеш-таблицах ключи и значения строковые.
+    string textKey = to_string(key);
+    string textValue = to_string(fold(key) % 1009);
+    string foundValue;
     Cuckoo cuckoo(1009);
-    cuckoo.add(key);
-    cout << "Поиск в кукушке: " << (cuckoo.has(key) ? "TRUE" : "FALSE") << '\n';
+    cuckoo.set(textKey, textValue);
+    if (cuckoo.get(textKey, foundValue))
+        cout << "Поиск в кукушке: TRUE, значение " << foundValue << '\n';
+    else
+        cout << "Поиск в кукушке: FALSE\n";
 
-    if (key >= numeric_limits<int>::min() && key <= numeric_limits<int>::max()) {
-        ChainTable chain(1009);
-        chain.add(static_cast<int>(key));
-        cout << "Поиск в цепочках: "
-             << (chain.has(static_cast<int>(key)) ? "TRUE" : "FALSE") << '\n';
-    } else {
-        cout << "Цепочки из ЛР1 хранят int, проверка пропущена\n";
-    }
+    ChainTable chain(1009);
+    chain.set(textKey, textValue);
+    if (chain.get(textKey, foundValue))
+        cout << "Поиск в цепочках: TRUE, значение " << foundValue << '\n';
+    else
+        cout << "Поиск в цепочках: FALSE\n";
 }
